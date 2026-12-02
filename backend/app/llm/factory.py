@@ -1,5 +1,3 @@
-"""factory.py - picks the model client from the settings. New models plug in here."""
-
 from __future__ import annotations
 
 from .anthropic_api import AnthropicClient
