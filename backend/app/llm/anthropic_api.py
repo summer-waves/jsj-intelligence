@@ -1,5 +1,3 @@
-"""anthropic_api.py - Claude through the Anthropic API (the hosted model used by the live demo)."""
-
 from __future__ import annotations
 
 import json
