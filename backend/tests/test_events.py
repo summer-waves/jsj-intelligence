@@ -63,7 +63,7 @@ def test_result_fields_outcomes():
     assert result_fields(make_result(refused=True, sources=[]))["top_source_title"] is None
 
 
-# ---- through the API
+# through the API
 pytest.importorskip("fastapi")
 pytest.importorskip("httpx")
 from fastapi.testclient import TestClient  # noqa: E402
