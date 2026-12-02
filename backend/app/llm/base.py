@@ -1,5 +1,3 @@
-"""base.py - what every language-model client must provide."""
-
 from __future__ import annotations
 
 from typing import Protocol
