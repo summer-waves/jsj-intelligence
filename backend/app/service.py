@@ -1,11 +1,3 @@
-"""
-service.py - the whole question-to-answer flow in one place.
-
-    question -> retrieve chunks -> build prompt -> ask the model -> run the safety guards -> AskResponse
-
-It prints nothing and knows nothing about web servers, so it can be tested directly and reused by the API.
-"""
-
 from __future__ import annotations
 
 import time
