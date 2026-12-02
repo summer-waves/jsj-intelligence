@@ -1,0 +1,9 @@
+# Builds the website image from frontend/Dockerfile. The API address is baked into the page at build time,
+# because the visitor's browser (not the server) calls the API.
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: ["build", "-t", "${_IMAGE}", "--build-arg", "NEXT_PUBLIC_API_URL=${_API_URL}", "."]
+images:
+  - "${_IMAGE}"
+options:
+  logging: CLOUD_LOGGING_ONLY

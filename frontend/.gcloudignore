@@ -1,0 +1,7 @@
+# What `gcloud builds submit frontend` uploads to Google. Libraries are reinstalled inside the build.
+.git/
+node_modules/
+.next/
+.env
+.env.*
+*.log

@@ -1,0 +1,23 @@
+# What `gcloud builds submit` uploads to Google. The private library (data/) must never be uploaded.
+# The backend image needs only backend/ and demo/, so everything else is left out.
+.git/
+.gitignore
+.venv/
+venv/
+data/
+frontend/
+eval/
+docs/
+assets/
+legacy_streamlit/
+node_modules/
+**/node_modules/
+**/__pycache__/
+**/.pytest_cache/
+.env
+.env.*
+*.zip
+*.pdf
+*.pptx
+*.docx
+*.xlsx
