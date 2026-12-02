@@ -1,12 +1,3 @@
-"""
-retrieval.py - finds the chunks that best match a question.
-
-This is the same search code as src/retrieval.py in the original project (BM25 written from scratch,
-embedding search, and a hybrid of both with reciprocal rank fusion). The scoring is unchanged, so the
-measured results in the README still describe it. Only the file paths now come from config.py, and a
-missing sentence-transformers package raises a normal error that the backend can catch.
-"""
-
 from __future__ import annotations
 
 import json
@@ -71,9 +62,8 @@ class Retriever:
         return results
 
 
-# ----------------------------------------------------------------------------
 # Keyword search: BM25
-# ----------------------------------------------------------------------------
+
 STOPWORDS = set(
     "a an and are as at be but by for from has have how i in is it its of on or "
     "that the their this to was were what when where which who why will with you your "
@@ -128,9 +118,8 @@ class BM25Retriever(Retriever):
         return scores
 
 
-# ----------------------------------------------------------------------------
 # Meaning search: embeddings
-# ----------------------------------------------------------------------------
+
 class DenseRetriever(Retriever):
     name = "dense"
 
@@ -170,9 +159,8 @@ class DenseRetriever(Retriever):
         return self.embeddings @ query_vector
 
 
-# ----------------------------------------------------------------------------
 # Hybrid search: BM25 + embeddings combined with reciprocal rank fusion (RRF)
-# ----------------------------------------------------------------------------
+
 class HybridRetriever(Retriever):
     """Each method ranks every chunk. A chunk earns 1 / (rrf_k + rank) from each method that ranks it,
     and the earned amounts are added up."""
