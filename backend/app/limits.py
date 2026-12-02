@@ -1,15 +1,3 @@
-"""
-limits.py - spending protections that live in the app itself.
-
-    SlidingWindowLimiter   how many questions one visitor may ask (for example 5 per minute and 30 per day)
-    DailyCap               how many questions the whole site answers per day (UTC)
-
-Both keep their counts in memory. That is enough for this project because the cloud service is limited to
-ONE running copy. Two honest limits of that design: the counts start again from zero whenever the service
-restarts, and they would not be shared if a second copy were ever started. The hard cost limits live in
-Google Cloud (one copy at most, a budget alert); these limits are the polite first line of defence.
-"""
-
 from __future__ import annotations
 
 import math
