@@ -7,7 +7,6 @@ from app.service import AssistantService
 
 
 class FakeLLM:
-    """A stand-in model that returns a fixed text, so tests never call a real model."""
     name = "fake-model"
     where = "local"
 
