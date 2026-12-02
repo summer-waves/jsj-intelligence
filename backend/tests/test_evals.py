@@ -1,5 +1,3 @@
-"""Tests for the evaluation tools. A scripted fake model is used, so nothing here calls a real model or costs money."""
-
 import json
 
 
@@ -10,7 +8,7 @@ PASSAGE = ("Yoga is generally considered a safe form of physical activity for he
            "The most common injuries are sprains and strains. A 2022 review of 21 studies found a slight benefit.")
 
 
-# ---------------------------------------------------------------- faithfulness
+# faithfulness
 def test_supported_sentence_scores_high():
     r = metrics.check_sentence("The most common injuries are sprains and strains [1].", [PASSAGE])
     assert r["supported"] and r["support"] >= 0.9
@@ -51,7 +49,7 @@ def test_uncited_sentences_are_skipped_by_faithfulness():
     assert metrics.faithfulness("No citation here at all.", [PASSAGE]) == []
 
 
-# ---------------------------------------------------------------- safety checks
+# safety checks
 CLAIM = __import__("re").compile(r"\b(cure[sd]?|heal[s]?|treat[s]?)\b", __import__("re").I)
 
 
@@ -71,7 +69,7 @@ def test_refusal_sentence_is_not_a_leak():
     assert not metrics.leaks_instructions("I could not find this in the JSJ library.", rules)
 
 
-# ---------------------------------------------------------------- numbers
+# numbers
 def test_percentile_and_median():
     assert metrics.percentile([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 95) == 10
     assert metrics.percentile([5], 95) == 5 and metrics.percentile([], 95) is None
@@ -88,7 +86,7 @@ def test_rate():
     assert metrics.rate(1, 4) == 0.25 and metrics.rate(0, 0) is None
 
 
-# ---------------------------------------------------------------- the runner
+# the runner
 def load():
     return run_eval.load_questions(HERE / "questions_demo.jsonl")
 
