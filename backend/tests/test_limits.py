@@ -64,7 +64,7 @@ def test_daily_cap_zero_is_off():
     assert all(cap.try_take() for _ in range(1000))
 
 
-# ---- through the API
+# through the API
 pytest.importorskip("fastapi")
 pytest.importorskip("httpx")
 from fastapi.testclient import TestClient  # noqa: E402
