@@ -1,10 +1,3 @@
-"""
-config.py - every setting of the backend, read from environment variables.
-
-Nothing secret is stored in the code. The API key is only read from the environment
-(on your computer: $env:ANTHROPIC_API_KEY = "..." ; in the cloud: Secret Manager).
-"""
-
 from __future__ import annotations
 
 import os
