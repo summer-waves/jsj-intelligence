@@ -1,13 +1,3 @@
-"""
-main.py - the web API.
-
-    GET  /health   is the server up, which library and model are loaded
-    POST /ask      {"question": "..."} -> a cited, safety-checked answer
-    GET  /docs     automatic interactive documentation (try /ask right in the browser)
-
-Start it from the backend folder:   uvicorn app.main:app --reload
-"""
-
 from __future__ import annotations
 
 import logging
