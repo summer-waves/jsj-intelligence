@@ -1,12 +1,3 @@
-"""
-smalltalk.py - recognises greetings and "what can you do?" messages.
-
-Such messages are answered with a fixed, friendly reply and the model is not called. Without this, a message like
-"Hi?" still makes the search return five stress-related passages, and the model then summarises them: a long answer
-to a question nobody asked. Only complete, short messages match, so a real question that merely starts with a
-greeting ("Hi, is yoga safe?") goes through the normal pipeline.
-"""
-
 from __future__ import annotations
 
 import re
