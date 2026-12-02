@@ -1,0 +1,43 @@
+version: 2
+
+models:
+  - name: stg_ask_events
+    description: >
+      One row per question asked on the live site, with the fields read out of the raw log. It never contains
+      the question text (the app does not log it). "visitor" is a 12-character fingerprint that changes every
+      day and every time the server restarts, so it cannot identify a person.
+    columns:
+      - name: insert_id
+        description: Unique id of the log entry.
+        data_tests:
+          - unique
+          - not_null
+      - name: event_ts
+        description: When the question was received (UTC).
+        data_tests:
+          - not_null
+      - name: event_date
+        description: The UTC calendar date of event_ts.
+        data_tests:
+          - not_null
+      - name: visitor
+        description: Anonymous daily fingerprint of the visitor's address.
+        data_tests:
+          - not_null
+      - name: outcome
+        description: What happened to the question.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['answered', 'refused', 'withheld', 'smalltalk', 'rate_limited', 'daily_cap', 'model_error']
+      - name: library_mode
+        description: demo (public NIH pages) or private. Empty for questions blocked by a limit.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['demo', 'private']
+      - name: question_chars
+        description: Length of the question in characters (the text itself is not stored).
+        data_tests:
+          - not_null

@@ -1,0 +1,11 @@
+version: 2
+
+sources:
+  - name: jsj_logs
+    description: >
+      Raw log entries copied from Cloud Logging by the sink "jsj-ask-events". The sink keeps only entries
+      where jsonPayload.event = 'ask', which is one entry per question asked on the live site.
+    schema: jsj_logs
+    tables:
+      - name: run_googleapis_com_stdout
+        description: One row per question. The question text itself is never logged.

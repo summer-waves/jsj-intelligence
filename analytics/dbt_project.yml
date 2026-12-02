@@ -1,0 +1,14 @@
+name: jsj_analytics
+version: "1.0.0"
+config-version: 2
+profile: jsj_analytics
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+models:
+  jsj_analytics:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: view

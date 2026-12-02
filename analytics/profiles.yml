@@ -1,0 +1,13 @@
+# Connection settings for dbt. No password or key is stored here: "oauth" means dbt uses the Google
+# login already on your computer (the same login the Gemini connector uses).
+jsj_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: jsj-intelligence
+      dataset: jsj_analytics
+      location: US
+      threads: 4
+      job_execution_timeout_seconds: 300

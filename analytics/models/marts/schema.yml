@@ -1,0 +1,32 @@
+version: 2
+
+models:
+  - name: mart_daily_usage
+    description: One row per UTC day with question counts, outcomes, answer rate and answer times. Feeds the dashboard.
+    columns:
+      - name: event_date
+        description: The UTC calendar date.
+        data_tests:
+          - unique
+          - not_null
+      - name: questions
+        description: All questions that reached the server that day, including blocked ones.
+        data_tests:
+          - not_null
+      - name: unique_visitors
+        description: Distinct anonymous visitor fingerprints (approximate, see model comment).
+      - name: answer_rate
+        description: Answered divided by (answered + refused + withheld). Between 0 and 1.
+
+  - name: mart_source_topics
+    description: Answered questions per day grouped by the source page ranked first. Feeds the dashboard.
+    columns:
+      - name: event_date
+        data_tests:
+          - not_null
+      - name: top_source_doc
+        data_tests:
+          - not_null
+      - name: answered_questions
+        data_tests:
+          - not_null
