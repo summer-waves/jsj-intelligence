@@ -1,17 +1,3 @@
-"""
-events.py - one structured log line per question, so usage can be analysed later in BigQuery.
-
-Privacy by design:
-  * The question text is NEVER written. Only its length, which outcome it got, which source page the
-    search ranked first, timings and safety flags.
-  * The visitor is a short fingerprint made from the visitor's address, the UTC date and a secret that is
-    created fresh every time the server starts. It cannot be turned back into an address, and it cannot be
-    followed from one day to the next. It exists only to count how many different visitors used the site.
-
-On Google Cloud, a line printed as JSON becomes a structured log entry. A log sink copies those entries into
-a BigQuery table (see the Phase 6 instructions). Locally the lines are switched off unless JSJ_EVENT_LOG=1.
-"""
-
 from __future__ import annotations
 
 import hashlib
