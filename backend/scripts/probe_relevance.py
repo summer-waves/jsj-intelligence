@@ -1,14 +1,3 @@
-"""
-probe_relevance.py - how similar in meaning is each test question to the library?
-
-Run from the backend folder:   python scripts/probe_relevance.py
-
-For every question in evals/questions_demo.jsonl it prints the highest "meaning score" (cosine similarity, 0 to 1)
-among the passages the search returns. Real questions about the library should score clearly higher than
-greetings and off-topic questions. The output tells us where to put JSJ_MIN_RELEVANCE, instead of guessing.
-It calls no model, so it costs nothing. It also writes evals/results/relevance-probe.csv.
-"""
-
 import csv
 import json
 import os
