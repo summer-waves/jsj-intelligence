@@ -1,11 +1,3 @@
-"""
-smoke_gemini.py - one tiny call to Gemini on your Google Cloud project, to prove the setup works.
-
-Run from the backend folder:
-    python scripts/smoke_gemini.py
-It sends one short question (about 20 tokens), so it costs a fraction of a cent.
-"""
-
 import os
 import sys
 
