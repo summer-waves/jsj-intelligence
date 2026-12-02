@@ -1,5 +1,3 @@
-"""ollama.py - a model running on your own computer through Ollama (used for the private library)."""
-
 from __future__ import annotations
 
 import json
