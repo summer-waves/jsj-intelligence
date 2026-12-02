@@ -1,18 +1,9 @@
-"""
-gemini.py - Gemini on Google Cloud (Vertex AI, now called Agent Platform): the model for the live site.
-
-There is no key anywhere. The google-genai library finds the login by itself:
-  - on your computer: the login you made with `gcloud auth application-default login`
-  - on Cloud Run: the service account attached to the service
-"""
-
 from __future__ import annotations
 
 from .base import LLMError
 
 
 def _make_client(project, location):
-    """Create the Google client for Vertex AI. The library is imported here, so it is only needed when Gemini is used."""
     from google import genai
 
     try:
@@ -35,8 +26,6 @@ class GeminiClient:
         self._client = client if client is not None else _make_client(project, location)
 
     def warm_up(self):
-        """One tiny call when the server starts. The first call to Google takes about 12 s (login token, connection);
-        doing it here means the first visitor does not wait for it. The answer is thrown away."""
         self._client.models.generate_content(
             model=self.name, contents="Reply with the single word OK.", config={"max_output_tokens": 16})
 
