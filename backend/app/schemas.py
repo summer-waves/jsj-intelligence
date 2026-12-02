@@ -1,11 +1,3 @@
-"""
-schemas.py - the exact shape of what goes into and comes out of the API.
-
-Pydantic checks these shapes automatically: a request with a missing or too long question is rejected
-before any of our code runs, and a response that does not match is an error in the code, not a surprise
-for the website.
-"""
-
 from __future__ import annotations
 
 from typing import Annotated, Optional
