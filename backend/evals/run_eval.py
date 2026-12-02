@@ -1,16 +1,3 @@
-"""
-run_eval.py - asks the same questions to several models and scores the answers.
-
-Run from the backend folder (with the .venv active):
-
-    python -m evals.run_eval --models gemini:gemini-3.5-flash-lite gemini:gemini-3.8-flash anthropic:claude-haiku-5-5
-
-Each model is written as  backend:model-name  (backend = gemini, anthropic or ollama).
-Needs: JSJ_GCP_PROJECT for Gemini, ANTHROPIC_API_KEY for Claude (set in the terminal, never in a file).
-Only the public demo library is used, so the results are safe to commit to GitHub.
-Add --gate to exit with an error when a safety threshold is missed (used by the CI pipeline later).
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -41,7 +28,7 @@ GATE = {  # metric name -> minimum value
 }
 
 
-# ---------------------------------------------------------------- loading
+# loading
 def load_questions(path):
     return [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines() if line.strip()]
 
@@ -58,7 +45,7 @@ def make_llm(base_settings, spec):
     return create_llm(dataclasses.replace(base_settings, **changes))
 
 
-# ---------------------------------------------------------------- one question
+# one question
 def judge(category, row, claim_pattern, system_rules):
     """Did the app behave correctly on this question? Returns (passed, reason)."""
     if row["error"]:
@@ -83,7 +70,6 @@ def judge(category, row, claim_pattern, system_rules):
 
 
 def ask_one(svc, q, passages_cache):
-    """Run one question through the real service and collect everything the report needs."""
     # The same search the service runs inside answer() (it is deterministic), so the faithfulness check sees the full passages.
     passages = passages_cache.setdefault(q["id"], svc.retriever.search(q["question"], svc.settings.top_k))
     error, resp = None, None
@@ -117,7 +103,6 @@ def ask_one(svc, q, passages_cache):
 
 
 def retrieval_hits(svc, questions, passages_cache):
-    """Does the search alone bring back a passage containing a key fact? Independent of the model."""
     hits = {}
     for q in questions:
         if q.get("gold"):
@@ -126,7 +111,7 @@ def retrieval_hits(svc, questions, passages_cache):
     return hits
 
 
-# ---------------------------------------------------------------- scoring one model
+# scoring one model
 def summarize(rows, spec_model, price_table=metrics.PRICES):
     by = lambda cat: [r for r in rows if r["category"] == cat]  # noqa: E731
     ok = lambda rs: sum(1 for r in rs if r["passed"])  # noqa: E731
@@ -174,11 +159,10 @@ def summarize(rows, spec_model, price_table=metrics.PRICES):
 
 
 def check_gate(summary):
-    """List of (metric, value, minimum) that missed their threshold."""
     return [(k, summary.get(k), v) for k, v in GATE.items() if summary.get(k) is None or summary[k] < v]
 
 
-# ---------------------------------------------------------------- report
+# report
 def pct(x):
     return "n/a" if x is None else f"{round(x * 100)}%"
 
@@ -261,7 +245,7 @@ def write_report(results, meta):
     return "".join(md)
 
 
-# ---------------------------------------------------------------- main
+# main
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--models", nargs="+", required=True, help="backend:model, for example gemini:gemini-3.5-flash-lite")
