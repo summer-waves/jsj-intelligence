@@ -1,5 +1,3 @@
-"""Tests for the Gemini connector. A fake Google client is used, so nothing here touches the cloud or costs money."""
-
 import pytest
 
 from app.config import Settings
