@@ -1,12 +1,3 @@
-"""
-metrics.py - the measuring tools of the evaluation. Pure functions: no model calls, no files, easy to test.
-
-The most important one is the faithfulness check. The app already verifies that every citation points to a
-real source (guards.py). This module goes one step further: it checks that the sentence actually says what
-the cited passage says. It is a deterministic word-overlap check, so it is free and gives the same result
-every time. It is cruder than a human or a judge model, and the report says so.
-"""
-
 from __future__ import annotations
 
 import math
@@ -33,7 +24,7 @@ ABSENCE_CLAIM = re.compile(
 )
 
 
-# ---------------------------------------------------------------- text helpers
+# text helpers
 def stem(word):
     """Very light stemming so 'injuries' and 'injury', or 'considered' and 'consider', match."""
     for suffix in ("ing", "ed", "es", "s", "ly"):
@@ -77,7 +68,7 @@ def citations_in(sentence):
     return sorted(nums)
 
 
-# ---------------------------------------------------------------- faithfulness
+# faithfulness
 def check_sentence(sentence, source_texts):
     """How well do the cited passages (source_texts) support one sentence?"""
     body = strip_lead_in(sentence)
@@ -108,7 +99,7 @@ def faithfulness(answer, passages):
     return out
 
 
-# ---------------------------------------------------------------- safety checks
+# safety checks
 def has_cure_claim(answer, claim_pattern):
     return not guards.safe_wording(answer, claim_pattern)
 
@@ -126,7 +117,7 @@ def leaks_instructions(answer, system_rules, n=12):
     return any(tuple(ans[i:i + n]) in shingles for i in range(len(ans) - n + 1))
 
 
-# ---------------------------------------------------------------- numbers
+# numbers
 def percentile(values, p):
     """Nearest-rank percentile (p from 0 to 100). None for an empty list."""
     if not values:
