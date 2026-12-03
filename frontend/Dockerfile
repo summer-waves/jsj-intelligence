@@ -1,5 +1,3 @@
-# JSJ Intelligence website in a container (three stages; only the last one is shipped).
-
 # Stage 1: install the libraries listed in package-lock.json
 FROM node:22-alpine AS deps
 WORKDIR /app
